@@ -1,0 +1,16 @@
+@font-face{font-family:"Lora";font-weight:600;font-display:swap;src:url(f/lora-cyrillic-600-normal.woff2) format("woff2");unicode-range:U+0400-045F,U+0490-0491,U+04B0-04B1,U+2116}
+@font-face{font-family:"Lora";font-weight:600;font-display:swap;src:url(f/lora-latin-600-normal.woff2) format("woff2");unicode-range:U+0000-00FF,U+2000-206F}
+@font-face{font-family:"Manrope";font-weight:400;font-display:swap;src:url(f/manrope-cyrillic-400-normal.woff2) format("woff2");unicode-range:U+0400-045F,U+0490-0491,U+04B0-04B1,U+2116}
+@font-face{font-family:"Manrope";font-weight:400;font-display:swap;src:url(f/manrope-latin-400-normal.woff2) format("woff2");unicode-range:U+0000-00FF,U+2000-206F}
+*{box-sizing:border-box}
+body{margin:0;background:#F5EFE6;color:#1E3A30;font:16px/1.65 Manrope,system-ui,sans-serif}
+.wrap{max-width:760px;margin:0 auto;padding:26px max(20px,env(safe-area-inset-left,0px)) 60px}
+.back{display:inline-block;margin-bottom:22px;font-size:14px;font-weight:600;color:#1F5C4A;text-decoration:none;padding:9px 16px;border-radius:999px;border:1px solid #d9ccb8;background:#FBF7F1}
+h1{font-family:Lora,Georgia,serif;font-weight:600;font-size:clamp(26px,6vw,36px);line-height:1.15;margin:0 0 6px}
+h2{font-family:Lora,Georgia,serif;font-weight:600;font-size:19px;margin:28px 0 8px}
+.date{color:#A8432F;font-size:14px;margin:0 0 20px}
+p,li{color:#3d5149;font-size:15.5px;margin:0 0 10px}
+ul{padding-left:22px}
+a{color:#1F5C4A}
+.ph{background:rgba(201,162,92,.22);border-bottom:1px dashed #C9A25C;padding:0 3px}
+.note{margin-top:30px;padding:14px 16px;border-radius:14px;border:1px solid #d9ccb8;background:#FBF7F1;font-size:13.5px}

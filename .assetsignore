@@ -1,0 +1,14 @@
+.git
+.assetsignore
+netlify
+netlify.toml
+db
+apps-script
+worker.js
+wrangler.jsonc
+README.md
+node_modules
+package.json
+package-lock.json
+.wrangler
+.gitignore
