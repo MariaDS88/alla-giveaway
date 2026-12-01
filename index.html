@@ -48,7 +48,7 @@ h1,h2,h3{font-family:Lora,Georgia,serif;font-weight:600;line-height:1.08;letter-
 .btn.gold{background:linear-gradient(135deg,#f1dfa6,#c9a25c 55%,#e6cc8c);color:#2b2414}
 .hero{background:radial-gradient(120% 90% at 75% 40%,#235c4a 0%,var(--deep) 55%,#0f2c24 100%);color:#F5EFE6;overflow:hidden;margin-top:calc(-1*env(safe-area-inset-top,0px));padding-top:calc(env(safe-area-inset-top,0px) + clamp(40px,6vw,80px))}
 .hero .wrap{display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,1fr);gap:24px;align-items:center}
-.hero h1{font-size:clamp(38px,5.4vw,66px);color:#FBF6EE}
+.hero h1{font-size:clamp(32px,4.5vw,58px);color:#FBF6EE}
 .hero .script{color:var(--peach)}
 .hero p{font-size:18px;color:#dfe7e1;max-width:34em;margin:20px 0 28px}
 .treebox{position:relative;aspect-ratio:400/528;width:100%;max-width:520px;justify-self:center}
@@ -73,7 +73,7 @@ h1,h2,h3{font-family:Lora,Georgia,serif;font-weight:600;line-height:1.08;letter-
 .polaroid{margin:18px 0 0;background:#fff;padding:12px 12px 14px;border-radius:4px;box-shadow:0 18px 36px -20px rgba(30,58,48,.55);transform:rotate(-3deg);position:relative}
 .polaroid img{display:block;width:100%;height:auto;aspect-ratio:4/5;object-fit:cover;border-radius:2px}
 .polaroid figcaption{font-family:"Marck Script",cursive;font-size:24px;color:var(--em);text-align:center;margin-top:8px}
-.polaroid::before{content:"";position:absolute;top:-12px;left:50%;width:90px;height:26px;margin-left:-45px;background:rgba(232,166,184,.55);transform:rotate(4deg)}
+.polaroid-tape-off{content:"";position:absolute;top:-12px;left:50%;width:90px;height:26px;margin-left:-45px;background:rgba(232,166,184,.55);transform:rotate(4deg)}
 @media(max-width:760px){.polaroid{max-width:220px;margin:6px auto 4px}}
 .paper{position:relative;background:#FFFDF8 repeating-linear-gradient(transparent 0 43px,#cfdbe6 43px 44px);background-position:0 27px;border-radius:6px;padding:34px clamp(18px,4vw,44px) 34px clamp(46px,8vw,84px);box-shadow:0 1px 0 #e6dccb,0 24px 50px -28px rgba(30,58,48,.45);transform:rotate(-.6deg)}
 .paper::before{content:"";position:absolute;top:0;bottom:0;left:clamp(30px,6vw,64px);width:1.5px;background:#e3a3a3}
@@ -232,11 +232,11 @@ footer .nm{font-family:Lora,serif;font-size:22px;color:#FBF6EE}
 <div class="wrap">
 <div class="copy">
 <div class="head">
-<h1>Хочу зробити тобі особливий подарунок</h1>
+<h1>Цілий рік ти дбаєш про всіх навколо. Цього разу дозволь подбати про тебе</h1>
 </div>
 <div class="rest">
-<p>Щоб цього грудня ти відчула себе доглянутою, жіночною і красивою. Знайди на сторінці 6 прикрас (бантик або сніжинка), повісь їх на ялинку і зітри золоту скретч-карту: під нею одна з чотирьох знижок на мої процедури.</p>
-<div class="hint"><button class="find" data-k="bow" aria-label="Золотий бант"><svg><use href="#bow"/></svg></button><span>почни з цього бантика: натисни на нього<small>сніжинки теж можна натискати <svg width="20" height="20"><use href="#flake"/></svg></small></span></div>
+<p>Я хочу, щоб цього грудня ти відчула себе доглянутою, жіночною і красивою, тому приготувала для тебе подарунок. Знайди на сторінці 6 сніжинок, повісь їх на ялинку і зітри золоту скретч-картку. Під нею твій подарунок.</p>
+<div class="hint"><button class="find" data-k="flake" aria-label="Сніжинка"><svg><use href="#flake"/></svg></button><span>почни з цієї сніжинки: натисни на неї</span></div>
 </div>
 </div>
 <div class="treebox"><img class="tc" alt="" src="assets/spruce.webp"><svg id="t1" viewBox="0 0 400 528"></svg></div>
@@ -247,10 +247,8 @@ footer .nm{font-family:Lora,serif;font-size:22px;color:#FBF6EE}
 <section class="band letter" id="letter">
 <div class="wrap">
 <span class="script">лист для тебе</span>
-<figure class="polaroid"><img src="assets/alla.webp" alt="Косметолог Алла Панечко" width="560" height="700" loading="lazy"><figcaption>це я, Алла</figcaption></figure>
+<figure class="polaroid"><img src="assets/alla.webp" alt="Косметолог Алла Панечко" width="560" height="700" loading="lazy"></figure>
 <div class="paper" id="paper">
-<p class="ln big">Цілий рік ти дбаєш про всіх навколо.</p>
-<p class="ln big">Цього разу дозволь подбати про тебе.</p>
 <p class="ln">Привіт, я Алла, косметолог з Луцька.</p>
 <p class="ln">Грудень завжди пролітає швидко: подарунки, списки справ, зустрічі, ялинка, яку треба встигнути прикрасити. І десь між цим усім так хочеться хоча б годину тиші тільки для себе.</p>
 <p class="ln">Я дуже люблю момент, коли жінка після догляду дивиться в дзеркало і всміхається сама до себе. Без поспіху і без «треба», просто тому, що їй добре.</p>
@@ -263,9 +261,7 @@ footer .nm{font-family:Lora,serif;font-size:22px;color:#FBF6EE}
 
 <section class="band gifts" id="gifts">
 <div class="wrap">
-<span class="script">що може випасти</span>
-<h2>Подарунки під ялинкою</h2>
-<p class="lead">Під скретч-картою одна з цих знижок. Можна відкрити ще, якщо поділишся сторінкою з подругами: з тобою лишається найкращий подарунок.</p>
+<h2 style="margin-bottom:32px">Ось які подарунки я підготувала для тебе</h2>
 <div class="grid">
 <article class="card c1"><div class="ph"><img src="assets/face10.webp" alt="" loading="lazy" width="800" height="600"><b>−10%</b></div><div class="cb"><h3>Догляд «Обличчя відпочило» + холодна парафінотерапія рук</h3><div class="price"><s>1 300 грн</s><strong>1 170 грн</strong></div></div></article>
 <article class="card c2"><div class="ph"><img src="assets/clean15.webp" alt="" loading="lazy" width="800" height="600"><b>−15%</b></div><div class="cb"><h3>Чистка обличчя</h3><div class="price"><s>1 000 грн</s><strong>850 грн</strong></div></div></article>
@@ -273,7 +269,7 @@ footer .nm{font-family:Lora,serif;font-size:22px;color:#FBF6EE}
 <article class="card c4"><div class="ph"><img src="assets/elos25.webp" alt="" loading="lazy" width="800" height="600"><b>−25%</b></div><div class="cb"><h3>ELOS-епіляція обох пахв, один сеанс</h3><div class="price"><s>380 грн</s><strong>285 грн</strong></div></div></article>
 </div>
 </div>
-<button class="find" data-k="bow" style="right:5%;top:3%" aria-label="Золотий бант"><svg><use href="#bow"/></svg></button>
+<button class="find" data-k="flake" style="right:5%;top:3%" aria-label="Сніжинка"><svg><use href="#flake"/></svg></button>
 <button class="find" data-k="flake" style="right:4%;bottom:4%" aria-label="Сніжинка"><svg><use href="#flake"/></svg></button>
 </section>
 
@@ -286,7 +282,7 @@ footer .nm{font-family:Lora,serif;font-size:22px;color:#FBF6EE}
 <p>6 грудня я випадково оберу одну учасницю серед усіх, хто зареєструвався, і подарую їй догляд повністю безкоштовно. Вартість 1 100 грн. Купувати нічого не потрібно.</p><p><b style="color:#F3C9B5">Чим більше подруг приєднається за твоїм посиланням, тим більше в тебе шансів.</b> Кожна подруга, яка зареєструється, це ще один твій шанс у розіграші. Тож ділись!</p>
 </div>
 </div>
-<button class="find" data-k="bow" style="right:5%;top:12%" aria-label="Золотий бант"><svg><use href="#bow"/></svg></button>
+<button class="find" data-k="flake" style="right:5%;top:12%" aria-label="Сніжинка"><svg><use href="#flake"/></svg></button>
 </section>
 
 <section class="band how">
@@ -294,10 +290,10 @@ footer .nm{font-family:Lora,serif;font-size:22px;color:#FBF6EE}
 <span class="script">як це працює</span>
 <h2>П'ять кроків до подарунка</h2>
 <div class="steps">
-<div class="step"><p>Знайди на сторінці 6 прикрас: бантик або сніжинка. Натисни на кожну.</p></div>
-<div class="step"><p>Кожна прикраса сама повисне на ялинці.</p></div>
+<div class="step"><p>Знайди на сторінці 6 сніжинок і натисни на кожну.</p></div>
+<div class="step"><p>Сніжинки самі повиснуть на ялинці.</p></div>
 <div class="step"><p>Зітри пальцем золоту скретч-карту і дізнайся свою знижку.</p></div>
-<div class="step"><p>Залиш ім'я і телефон, щоб я закріпила подарунок за тобою.</p></div>
+<div class="step"><p>Залиш ім'я, прізвище і телефон та закріпи подарунок.</p></div>
 <div class="step"><p>Поділись посиланням з Telegram-бота: за кожну подругу ще одна карта (до 10) і ще один шанс на головний подарунок.</p></div>
 </div>
 </div>
@@ -313,7 +309,7 @@ footer .nm{font-family:Lora,serif;font-size:22px;color:#FBF6EE}
 <div class="scratch">
 <div class="prize" id="prize"></div>
 <canvas id="foil"></canvas>
-<div class="lock" id="lock">Спершу прикрась ялинку<small id="lockN">знайдено 0 з 6 прикрас</small></div>
+<div class="lock" id="lock">Спершу прикрась ялинку<small id="lockN">знайдено 0 з 6 сніжинок</small></div>
 </div>
 <p class="cardnote" id="cardNote" hidden></p>
 <form id="form" hidden novalidate>
@@ -337,14 +333,14 @@ footer .nm{font-family:Lora,serif;font-size:22px;color:#FBF6EE}
 
 <div class="bar" id="bar">
 <div class="slots" id="slots"></div>
-<div class="bt"><b id="barT">Прикраси для ялинки · 0 з 6</b><span id="barS">натискай на бантики і сніжинки на сторінці</span></div>
+<div class="bt"><b id="barT">Сніжинки для ялинки · 0 з 6</b><span id="barS">натискай на сніжинки на сторінці</span></div>
 <a class="btn" href="#play" id="barA" hidden>До подарунка ↓</a>
 </div>
 <canvas id="conf"></canvas>
 
 <script>
 {
-const ORDER=['bow','flake','bow','flake','bow','flake'];
+const ORDER=['flake','flake','flake','flake','flake','flake'];
 const SLOTS=[[176,172],[232,206],[150,262],[246,300],[190,350],[140,414]];
 const CONFIG={API:'/api',BOT_USERNAME:'allagiveaway_bot',ENDS_AT:'2026-12-06T23:59:59+02:00'};
 const PRIZES={
@@ -368,7 +364,7 @@ function tree(svg){
   });
   for(let i=0;i<34;i++){const t=.08+R()*.9,y=top+24+t*(bot-top-40),w=half(t)*.85;bulbs.push([cx+(R()*2-1)*w,y+R()*10])}
   out+=bulbs.map(([bx,by],i)=>`<g class="tw ${['a','b','c'][i%3]}"><circle cx="${f(bx)}" cy="${f(by)}" r="11" fill="url(#glow)"/><circle cx="${f(bx)}" cy="${f(by)}" r="2.3" fill="#FFF6C8"/></g>`).join('');
-  out+=SLOTS.map(([x,y],i)=>{const b=ORDER[i]==='bow',sz=b?46:36;return `<g class="orn" data-i="${i}"><path d="M${x} ${y-14} V${y-sz*.15}" stroke="#d9b867" stroke-width="1"/><use href="#${b?'bow':'flake'}" x="${x-sz/2}" y="${y-sz*.2}" width="${sz}" height="${sz*(b?.84:1)}"/></g>`}).join('');
+  out+=SLOTS.map(([x,y],i)=>{const b=ORDER[i]==='bow',sz=b?46:42;return `<g class="orn" data-i="${i}"><path d="M${x} ${y-14} V${y-sz*.15}" stroke="#d9b867" stroke-width="1"/><use href="#${b?'bow':'flake'}" x="${x-sz/2}" y="${y-sz*.2}" width="${sz}" height="${sz*(b?.84:1)}"/></g>`}).join('');
   out+=`<g class="star"><circle cx="200" cy="34" r="50" fill="url(#starG)"/><use href="#bow" x="164" y="8" width="72" height="60"/></g>`;
   svg.innerHTML=out;
 }
@@ -385,10 +381,10 @@ function render(){
   document.querySelectorAll('.star').forEach(g=>g.classList.toggle('on',n>=6));
   const done=n>=6;
   document.getElementById('bar').classList.toggle('done',done);
-  document.getElementById('barT').textContent=done?'Ялинка прикрашена!':`Прикраси для ялинки · ${n} з 6`;
-  document.getElementById('barS').textContent=done?'твій подарунок чекає під нею':'натискай на бантики і сніжинки на сторінці';
+  document.getElementById('barT').textContent=done?'Ялинка прикрашена!':`Сніжинки для ялинки · ${n} з 6`;
+  document.getElementById('barS').textContent=done?'твій подарунок чекає під нею':'натискай на сніжинки на сторінці';
   document.getElementById('barA').hidden=!done;
-  const ln=document.getElementById('lockN');if(ln)ln.textContent=`знайдено ${n} з 6 прикрас`;
+  const ln=document.getElementById('lockN');if(ln)ln.textContent=`знайдено ${n} з 6 сніжинок`;
   if(done)unlock();
 }
 document.querySelectorAll('.find').forEach(b=>b.addEventListener('click',()=>{
@@ -601,14 +597,6 @@ function confetti(){
   if(++f<140)requestAnimationFrame(step);else x.clearRect(0,0,c.width,c.height)})();
 }
 
-/* letter writes itself line by line */
-const paper=document.getElementById('paper');
-if(!reduce&&'IntersectionObserver' in window){
-  const lines=[...paper.querySelectorAll('.ln')];let acc=0;
-  lines.forEach(l=>{l.style.animationDelay=acc+'s';acc+=.25+l.textContent.length*.018});
-  const io=new IntersectionObserver(es=>{if(es[0].isIntersecting&&!paper.classList.contains('go')){paper.classList.add('go');io.disconnect()}},{threshold:.35});
-  io.observe(paper);
-}
 render();
 boot();
 }
