@@ -19,7 +19,7 @@ exports.handler = async (event) => {
     const dup = await L.sb(`participants?phone=eq.${encodeURIComponent(phone)}&select=id`);
     if (dup.length) return L.json(200, { ok: false, reason: 'phone_used' });
 
-    // реферал: реєстрація подруги за посиланням дає +1 карту (до 10) і +1 шанс на головний подарунок тому, хто запросив
+    // реферал: реєстрація подруги за посиланням дає +1 карту (без ліміту) і +1 шанс на головний подарунок тому, хто запросив
     let referrer = null;
     const refCode = L.cleanCode(spin.ref_code || b.ref);
     if (refCode) {
@@ -35,9 +35,6 @@ exports.handler = async (event) => {
     await L.sb(`spins?id=eq.${spin.id}`, { method: 'PATCH', body: { participant_id: p.id } });
     await L.sheet(p, { spin_key: spin.prize_key, spin_no: 1 });
 
-    if (referrer && referrer.allowed >= L.MAX_SPINS && referrer.tg_id) {
-      await L.tg('sendMessage', { chat_id: referrer.tg_id, text: 'Ще одна подруга приєдналась за твоїм посиланням! Карт уже максимум, але шансів на головний подарунок стало більше.' });
-    }
     if (referrer && referrer.allowed < L.MAX_SPINS) {
       const upd = await L.sb(`participants?id=eq.${referrer.id}&allowed=eq.${referrer.allowed}`, {
         method: 'PATCH', body: { allowed: referrer.allowed + 1 },

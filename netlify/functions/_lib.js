@@ -3,7 +3,7 @@ const crypto = require('crypto');
 // змінні середовища читаємо під час запиту (у Cloudflare Workers на старті модуля вони ще порожні)
 const sbUrl = () => String(process.env.SUPABASE_URL || '').trim().replace(/\/$/, '');
 const sbKey = () => String(process.env.SUPABASE_SERVICE_KEY || '').trim().replace(/^Bearer\s+/i, '').replace(/^["']|["']$/g, '');
-const MAX_SPINS = 10;
+const MAX_SPINS = Infinity; // без ліміту: кожна подруга дає ще одну карту
 
 async function sb(path, { method = 'GET', body, prefer } = {}) {
   const res = await fetch(`${sbUrl()}/rest/v1/${path}`, {

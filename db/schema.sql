@@ -9,7 +9,7 @@ create table if not exists participants (
   surname text not null,
   phone text unique not null,
   tg_id bigint,
-  allowed int not null default 1,   -- скільки карт можна стерти всього (макс 10)
+  allowed int not null default 1,   -- скільки карт можна стерти всього (без ліміту: +1 за кожну подругу)
   used int not null default 0,
   best_prize text,
   ref_by text,                      -- код того, хто запросив
