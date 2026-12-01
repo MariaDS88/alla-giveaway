@@ -68,7 +68,13 @@ h1,h2,h3{font-family:Lora,Georgia,serif;font-weight:600;line-height:1.08;letter-
 .letter .txt p{margin:0 0 16px;color:var(--soft)}
 .sign{font-family:"Marck Script",cursive;font-size:34px;color:var(--em);margin-top:8px}
 .quote{border-left:3px solid var(--rose);padding:4px 0 4px 20px;font-family:Lora,serif;font-style:italic;font-size:clamp(22px,2.4vw,28px);line-height:1.35;color:var(--ink);margin:0 0 20px}
-.letter .wrap{max-width:760px}
+.letter .wrap{max-width:1040px;grid-template-columns:minmax(0,260px) minmax(0,1fr);gap:clamp(24px,4vw,56px);align-items:start}
+.letter .script{grid-column:1/-1;margin-bottom:0}
+.polaroid{margin:18px 0 0;background:#fff;padding:12px 12px 14px;border-radius:4px;box-shadow:0 18px 36px -20px rgba(30,58,48,.55);transform:rotate(-3deg);position:relative}
+.polaroid img{display:block;width:100%;height:auto;aspect-ratio:4/5;object-fit:cover;border-radius:2px}
+.polaroid figcaption{font-family:"Marck Script",cursive;font-size:24px;color:var(--em);text-align:center;margin-top:8px}
+.polaroid::before{content:"";position:absolute;top:-12px;left:50%;width:90px;height:26px;margin-left:-45px;background:rgba(232,166,184,.55);transform:rotate(4deg)}
+@media(max-width:760px){.polaroid{max-width:220px;margin:6px auto 4px}}
 .paper{position:relative;background:#FFFDF8 repeating-linear-gradient(transparent 0 43px,#cfdbe6 43px 44px);background-position:0 27px;border-radius:6px;padding:34px clamp(18px,4vw,44px) 34px clamp(46px,8vw,84px);box-shadow:0 1px 0 #e6dccb,0 24px 50px -28px rgba(30,58,48,.45);transform:rotate(-.6deg)}
 .paper::before{content:"";position:absolute;top:0;bottom:0;left:clamp(30px,6vw,64px);width:1.5px;background:#e3a3a3}
 .paper::after{content:"";position:absolute;left:10px;top:24px;bottom:24px;width:14px;background:radial-gradient(circle,#ECE2D3 4px,transparent 5px) 0 0/14px 44px repeat-y}
@@ -236,6 +242,7 @@ footer .nm{font-family:Lora,serif;font-size:22px;color:#FBF6EE}
 <section class="band letter" id="letter">
 <div class="wrap">
 <span class="script">лист для тебе</span>
+<figure class="polaroid"><img src="assets/alla.webp" alt="Косметолог Алла Панечко" width="560" height="700" loading="lazy"><figcaption>це я, Алла</figcaption></figure>
 <div class="paper" id="paper">
 <p class="ln big">Цілий рік ти дбаєш про всіх навколо.</p>
 <p class="ln big">Цього разу дозволь подбати про тебе.</p>
