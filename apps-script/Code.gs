@@ -26,7 +26,8 @@ function getSheet_() {
 function doPost(e) {
   try {
     const d = JSON.parse(e.postData.contents);
-    if (d.secret !== SECRET) return out_({ ok: false, error: 'forbidden' });
+    if (d.secret !== SECRET) return out_({ ok: false, error: 'forbidden: SHEETS_SECRET у Cloudflare не збігається з SECRET у скрипті' });
+    if (d.ping) { const ss = SpreadsheetApp.getActiveSpreadsheet(); return out_({ ok: true, ping: true, spreadsheet: ss ? ss.getName() : 'НЕМАЄ: скрипт не прив\'язаний до таблиці' }); }
     const sh = getSheet_();
     const row = [d.code, d.name, d.surname, d.phone, d.prize, d.used, d.allowed, d.ref_by || '', d.telegram || '', d.created_at || ''];
     const lock = LockService.getScriptLock();
