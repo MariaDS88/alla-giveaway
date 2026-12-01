@@ -7,7 +7,7 @@ const SECRET = 'ЗАМІНИ_НА_ВИПАДКОВИЙ_РЯДОК';
 const SHEET_NAME = 'Розіграш';
 const HEADERS = ['Код', 'Ім\'я', 'Прізвище', 'Телефон', 'Найкраща знижка', 'Карт стерто', 'Карт доступно',
                  'Запросив (код)', 'Telegram', 'Дата реєстрації', 'Подзвонили', 'Коментар', 'Знижку використано'];
-const AUTO_COLS = 10; // колонки A-J заповнює система, K-M ти ведеш вручну
+const AUTO_COLS = 10; // колонки A-J заповнює система, K-M ти ведеш вручну (пиши «так» або що завгодно, без галочок)
 
 function getSheet_() {
   const ss = SpreadsheetApp.getActiveSpreadsheet();
@@ -16,8 +16,6 @@ function getSheet_() {
     sh = ss.insertSheet(SHEET_NAME);
     sh.getRange(1, 1, 1, HEADERS.length).setValues([HEADERS]).setFontWeight('bold').setBackground('#1F5C4A').setFontColor('#ffffff');
     sh.setFrozenRows(1);
-    sh.getRange('K2:K').insertCheckboxes();
-    sh.getRange('M2:M').insertCheckboxes();
     sh.getRange('D:D').setNumberFormat('@');
   }
   return sh;
@@ -33,7 +31,7 @@ function doPost(e) {
     const lock = LockService.getScriptLock();
     lock.waitLock(10000);
     try {
-      const last = sh.getLastRow();
+      const last = lastRowA_(sh);
       let found = 0;
       if (last > 1) {
         const codes = sh.getRange(2, 1, last - 1, 1).getValues();
@@ -45,16 +43,21 @@ function doPost(e) {
         const merged = row.map((v, i) => (v === '' || v === undefined || v === null) ? cur[i] : v);
         sh.getRange(found, 1, 1, AUTO_COLS).setValues([merged]);
       } else {
-        const r = sh.getLastRow() + 1;
+        const r = last + 1;
+        sh.getRange(r, 4).setNumberFormat('@');
         sh.getRange(r, 1, 1, AUTO_COLS).setValues([row]);
-        sh.getRange(r, 4).setNumberFormat('@').setValue(d.phone);
-        sh.getRange(r, 11).insertCheckboxes();
-        sh.getRange(r, 13).insertCheckboxes();
       }
     } finally { lock.releaseLock(); }
     return out_({ ok: true });
   } catch (err) {
     return out_({ ok: false, error: String(err) });
   }
+}
+// останній заповнений рядок за колонкою A (Код), щоб інші колонки не збивали нумерацію
+function lastRowA_(sh) {
+  const n = sh.getMaxRows();
+  const vals = sh.getRange(1, 1, n, 1).getValues();
+  for (let i = n - 1; i >= 0; i--) if (vals[i][0] !== '' && vals[i][0] !== null) return i + 1;
+  return 1;
 }
 function out_(o) { return ContentService.createTextOutput(JSON.stringify(o)).setMimeType(ContentService.MimeType.JSON); }
