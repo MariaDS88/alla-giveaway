@@ -93,7 +93,9 @@ h1,h2,h3{font-family:Lora,Georgia,serif;font-weight:600;line-height:1.08;letter-
 .grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:18px}
 .card{background:#FBF7F1;border:1px solid var(--line);border-radius:18px;overflow:hidden;display:flex;flex-direction:column}
 .ph{aspect-ratio:4/3;position:relative;display:flex;align-items:flex-end;padding:14px 16px;overflow:hidden}
-.ph b{font-family:Lora,serif;font-size:56px;line-height:1;color:#fff;text-shadow:0 2px 16px rgba(0,0,0,.18)}
+.ph img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.ph::after{content:"";position:absolute;inset:0;background:linear-gradient(transparent 45%,rgba(20,40,32,.55))}
+.ph b{position:relative;z-index:1;font-family:Lora,serif;font-size:56px;line-height:1;color:#fff;text-shadow:0 2px 16px rgba(0,0,0,.18)}
 .ph i{position:absolute;right:12px;top:10px;font:500 12px Manrope;color:rgba(255,255,255,.85);font-style:normal}
 .c1 .ph{background:radial-gradient(circle at 30% 20%,#f8dccd,#e7a98f)}
 .c2 .ph{background:radial-gradient(circle at 30% 20%,#9fc8b4,#2f7a60)}
@@ -104,9 +106,12 @@ h1,h2,h3{font-family:Lora,Georgia,serif;font-weight:600;line-height:1.08;letter-
 .price{margin-top:auto;font-size:15px;color:var(--soft);white-space:nowrap}
 .price s{opacity:.7}.price strong{font-size:22px;color:var(--em);font-family:Lora,serif;margin-left:6px}
 .main{background:var(--em);color:#F5EFE6;overflow:hidden}
-.main .wrap{display:grid;grid-template-columns:auto minmax(0,1fr);gap:clamp(24px,5vw,64px);align-items:center}
-.date{width:clamp(150px,18vw,200px);aspect-ratio:1;border-radius:50%;border:2px solid var(--gold);display:grid;place-content:center;text-align:center;background:radial-gradient(circle,#2a6e58,#184a3c)}
-.date b{font-family:Lora,serif;font-size:clamp(60px,7vw,84px);line-height:.9;color:var(--gold2)}
+.main .wrap{display:grid;grid-template-columns:minmax(0,.9fr) minmax(0,1.1fr);gap:clamp(24px,5vw,64px);align-items:center}
+.mainpic{position:relative;max-width:460px;width:100%}
+.mainpic img{display:block;width:100%;height:auto;aspect-ratio:1;object-fit:cover;border-radius:22px;box-shadow:0 24px 50px -24px rgba(0,0,0,.6)}
+.mainpic .date{position:absolute;right:-14px;bottom:-14px}
+.date{width:clamp(110px,13vw,150px);aspect-ratio:1;border-radius:50%;border:2px solid var(--gold);display:grid;place-content:center;text-align:center;background:radial-gradient(circle,#2a6e58,#184a3c)}
+.date b{font-family:Lora,serif;font-size:clamp(44px,5vw,64px);line-height:.9;color:var(--gold2)}
 .date span{font-size:16px;letter-spacing:.08em;color:#e8dcc4}
 .main h2{font-size:clamp(30px,4vw,46px);color:#FBF6EE}
 .main .script{color:var(--peach)}
@@ -262,19 +267,19 @@ footer .nm{font-family:Lora,serif;font-size:22px;color:#FBF6EE}
 <h2>Подарунки під ялинкою</h2>
 <p class="lead">Під скретч-картою одна з цих знижок. Можна відкрити ще, якщо поділишся сторінкою з подругами: з тобою лишається найкращий подарунок.</p>
 <div class="grid">
-<article class="card c1"><div class="ph"><b>−10%</b><i>фото процедури</i></div><div class="cb"><h3>Догляд «Обличчя відпочило» + холодна парафінотерапія рук</h3><div class="price"><s>1 300 грн</s><strong>1 170 грн</strong></div></div></article>
-<article class="card c2"><div class="ph"><b>−15%</b><i>фото процедури</i></div><div class="cb"><h3>Чистка обличчя</h3><div class="price"><s>1 000 грн</s><strong>850 грн</strong></div></div></article>
-<article class="card c3"><div class="ph"><b>−50%</b><i>фото процедури</i></div><div class="cb"><h3>Бікіні + пахви воском, знижка на пахви</h3><div class="price"><s>650 грн</s><strong>550 грн</strong></div></div></article>
-<article class="card c4"><div class="ph"><b>−25%</b><i>фото процедури</i></div><div class="cb"><h3>ELOS-епіляція обох пахв, один сеанс</h3><div class="price"><s>380 грн</s><strong>285 грн</strong></div></div></article>
+<article class="card c1"><div class="ph"><img src="assets/face10.webp" alt="" loading="lazy" width="800" height="600"><b>−10%</b></div><div class="cb"><h3>Догляд «Обличчя відпочило» + холодна парафінотерапія рук</h3><div class="price"><s>1 300 грн</s><strong>1 170 грн</strong></div></div></article>
+<article class="card c2"><div class="ph"><img src="assets/clean15.webp" alt="" loading="lazy" width="800" height="600"><b>−15%</b></div><div class="cb"><h3>Чистка обличчя</h3><div class="price"><s>1 000 грн</s><strong>850 грн</strong></div></div></article>
+<article class="card c3"><div class="ph"><img src="assets/wax.webp" alt="" loading="lazy" width="800" height="600"><b>−50%</b></div><div class="cb"><h3>Бікіні + пахви воском, знижка на пахви</h3><div class="price"><s>650 грн</s><strong>550 грн</strong></div></div></article>
+<article class="card c4"><div class="ph"><img src="assets/elos25.webp" alt="" loading="lazy" width="800" height="600"><b>−25%</b></div><div class="cb"><h3>ELOS-епіляція обох пахв, один сеанс</h3><div class="price"><s>380 грн</s><strong>285 грн</strong></div></div></article>
 </div>
 </div>
-<button class="find" data-k="bow" style="left:3%;top:9%" aria-label="Золотий бант"><svg><use href="#bow"/></svg></button>
+<button class="find" data-k="bow" style="right:5%;top:3%" aria-label="Золотий бант"><svg><use href="#bow"/></svg></button>
 <button class="find" data-k="flake" style="right:4%;bottom:4%" aria-label="Сніжинка"><svg><use href="#flake"/></svg></button>
 </section>
 
 <section class="band main">
 <div class="wrap">
-<div class="date"><b>6</b><span>ГРУДНЯ</span></div>
+<div class="mainpic"><img src="assets/oxy.webp" alt="Догляд «Ковток кисню» OxyGenesis" loading="lazy" width="900" height="900"><div class="date"><b>6</b><span>ГРУДНЯ</span></div></div>
 <div>
 <span class="script">головний подарунок</span>
 <h2>Догляд «Ковток кисню» OxyGenesis у подарунок</h2>
