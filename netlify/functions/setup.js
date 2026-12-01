@@ -8,5 +8,6 @@ exports.handler = async (event) => {
   const site = L.siteUrl() || `https://${host}`;
   const r = await L.tg('setWebhook', { url: `${site}/api/bot`, secret_token: L.botSecret(), allowed_updates: ['message'] });
   const me = await L.tg('getMe', {});
-  return L.json(200, { ok: !!(r && r.ok), webhook: `${site}/api/bot`, bot: me && me.result ? '@' + me.result.username : null, telegram: r });
+  const info = await L.tg('getWebhookInfo', {});
+  return L.json(200, { ok: !!(r && r.ok), webhook: `${site}/api/bot`, bot: me && me.result ? '@' + me.result.username : null, telegram: r, webhook_info: info && info.result ? { url: info.result.url, pending: info.result.pending_update_count, last_error: info.result.last_error_message || null } : null });
 };
