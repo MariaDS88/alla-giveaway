@@ -416,7 +416,11 @@ let demo=false;
 async function api(path,body){
   if(demo)return demoApi(path,body);
   try{
-    const r=await fetch(CONFIG.API+path,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(body||{})});
+    const ctl=new AbortController(),tm=setTimeout(()=>ctl.abort(),15000);
+    let r;
+    try{r=await fetch(CONFIG.API+path,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(body||{}),signal:ctl.signal})}
+    catch(e){clearTimeout(tm);return{ok:false,reason:'network'}}
+    clearTimeout(tm);
     if(!(r.headers.get('content-type')||'').includes('json'))throw new Error('no api');
     return await r.json();
   }catch(e){demo=true;return demoApi(path,body)}
@@ -455,7 +459,7 @@ function paintFoil(){
   ctx.font='15px Manrope, sans-serif';ctx.fillText('тут твій подарунок ✦',w/2,h/2+28);
 }
 function freshFoil(){revealed=false;moves=0;last=null;cv.hidden=false;cv.style.opacity=1;paintFoil()}
-function lockMsg(t,sub){const l=$('lock');l.hidden=false;l.innerHTML=esc(t)+(sub?`<small>${esc(sub)}</small>`:'')}
+function lockMsg(t,sub,retry){const l=$('lock');l.hidden=false;l.innerHTML=esc(t)+(sub?`<small>${esc(sub)}</small>`:'')+(retry?'<button class="btn" type="button" id="retryBtn" style="margin-top:14px">Спробувати ще раз</button>':'');const b=$('retryBtn');if(b)b.onclick=prepare}
 function scratch(x,y){
   ctx.globalCompositeOperation='destination-out';ctx.lineCap='round';ctx.lineWidth=46;
   ctx.beginPath();ctx.moveTo(last?last[0]:x,last?last[1]:y);ctx.lineTo(x,y);ctx.stroke();
@@ -550,13 +554,14 @@ async function prepare(){
   if(CODE){
     const me=await api('/me',{code:CODE});
     if(me.ok){showMember(me);return}
+    if(me.reason==='network'){lockMsg('Немає зв\'язку з сервером','Перевір інтернет і спробуй ще раз.',true);return}
     CODE='';store.del('ap_code');
   }
   const r=await api('/spin',{deviceId,ref:REF});
   if(!r.ok){
     if(r.reason==='already_spun')lockMsg('З цього пристрою карту вже стирали','Нові карти дає Telegram-бот за запрошених подруг.');
     else if(r.reason==='ended')lockMsg('Розіграш завершено','Дякую, що були зі мною!');
-    else lockMsg('Не вдалося підготувати карту','Онови сторінку за хвилину.');
+    else lockMsg('Не вдалося підготувати карту',r.reason==='network'?'Перевір інтернет і спробуй ще раз.':'Спробуй ще раз за хвилину.',true);
     return;
   }
   current={key:r.prizeKey,spinId:r.spinId,registered:false};

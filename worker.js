@@ -4,8 +4,9 @@ import spin from './netlify/functions/spin.js';
 import register from './netlify/functions/register.js';
 import bot from './netlify/functions/bot.js';
 import setup from './netlify/functions/setup.js';
+import health from './netlify/functions/health.js';
 
-const routes = { me, spin, register, bot, setup };
+const routes = { me, spin, register, bot, setup, health };
 const J = { 'Content-Type': 'application/json' };
 
 export default {
