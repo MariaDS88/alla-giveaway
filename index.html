@@ -100,6 +100,8 @@ h1,h2,h3{font-family:Lora,Georgia,serif;font-weight:600;line-height:1.08;letter-
 .c4 .ph{background:radial-gradient(circle at 30% 20%,#efe0bb,#c39a52)}
 .cb{padding:16px 18px 20px;display:flex;flex-direction:column;gap:8px;flex:1}
 .cb h3{font-size:20px;line-height:1.25}
+.calc{margin:0;font-size:15px;color:var(--soft);white-space:nowrap}
+.calc s{opacity:.7}
 .price{margin-top:auto;font-size:15px;color:var(--soft);white-space:nowrap}
 .price s{opacity:.7}.price strong{font-size:22px;color:var(--em);font-family:Lora,serif;margin-left:6px}
 .main{background:var(--em);color:#F5EFE6;overflow:hidden}
@@ -262,7 +264,7 @@ footer .nm{font-family:Lora,serif;font-size:22px;color:#FBF6EE}
 <div class="grid">
 <article class="card c1"><div class="ph"><img src="assets/face10.webp" alt="" loading="lazy" decoding="async" width="800" height="600"><b>−10%</b></div><div class="cb"><h3>Догляд «Обличчя відпочило» + холодна парафінотерапія рук</h3><div class="price"><s>1 300 грн</s><strong>1 170 грн</strong></div></div></article>
 <article class="card c2"><div class="ph"><img src="assets/clean15.webp" alt="" loading="lazy" decoding="async" width="800" height="600"><b>−15%</b></div><div class="cb"><h3>Чистка обличчя</h3><div class="price"><s>1 000 грн</s><strong>850 грн</strong></div></div></article>
-<article class="card c3"><div class="ph"><img src="assets/wax.webp" alt="" loading="lazy" decoding="async" width="800" height="600"><b>−50%</b></div><div class="cb"><h3>Бікіні + пахви воском, знижка на пахви</h3><div class="price"><s>650 грн</s><strong>550 грн</strong></div></div></article>
+<article class="card c3"><div class="ph"><img src="assets/wax.webp" alt="" loading="lazy" decoding="async" width="800" height="600"><b>−50%</b></div><div class="cb"><h3>Бікіні + пахви воском. На пахви знижка 50%</h3><p class="calc">бікіні 450 + пахви <s>200</s> 100 грн</p><div class="price"><s>650 грн</s><strong>550 грн</strong></div></div></article>
 <article class="card c4"><div class="ph"><img src="assets/elos25.webp" alt="" loading="lazy" decoding="async" width="800" height="600"><b>−25%</b></div><div class="cb"><h3>ELOS-епіляція обох пахв, один сеанс</h3><div class="price"><s>380 грн</s><strong>285 грн</strong></div></div></article>
 </div>
 </div>
@@ -343,7 +345,7 @@ const CONFIG={API:'/api',BOT_USERNAME:'allagiveaway_bot',ENDS_AT:'2026-12-06T23:
 const PRIZES={
 face10:{p:'−10%',t:'Догляд «Обличчя відпочило» + холодна парафінотерапія рук',o:'1 300',n:'1 170',rank:10},
 clean15:{p:'−15%',t:'Чистка обличчя',o:'1 000',n:'850',rank:15},
-wax:{p:'−50%',t:'Бікіні + пахви воском, знижка на пахви',o:'650',n:'550',rank:50},
+wax:{p:'−50%',t:'Бікіні + пахви воском. На пахви знижка 50%',c:'бікіні 450 + пахви <s>200</s> 100 грн',o:'650',n:'550',rank:50},
 elos25:{p:'−25%',t:'ELOS-епіляція обох пахв, один сеанс',o:'380',n:'285',rank:25}};
 const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
 
@@ -443,7 +445,7 @@ const cv=$('foil'),ctx=cv.getContext('2d');
 let unlocked=false,revealed=true,moves=0,last=null,current=null;
 function setPrize(key){
   const p=PRIZES[key];
-  $('prize').innerHTML=`<span class="pct">${esc(p.p)}</span><h3>${esc(p.t)}</h3><div class="price"><s>${esc(p.o)} грн</s><strong>${esc(p.n)} грн</strong></div>`;
+  $('prize').innerHTML=`<span class="pct">${esc(p.p)}</span><h3>${esc(p.t)}</h3>${p.c?'<p class="calc">'+p.c+'</p>':''}<div class="price"><s>${esc(p.o)} грн</s><strong>${esc(p.n)} грн</strong></div>`;
 }
 function paintFoil(){
   const d=Math.min(devicePixelRatio||1,2),w=cv.clientWidth,h=cv.clientHeight;if(!w)return;

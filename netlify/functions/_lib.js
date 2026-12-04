@@ -72,7 +72,7 @@ async function tg(method, payload) {
 }
 
 // Синхронізація рядка учасника в Google Таблицю (Apps Script вебхук). Помилки не ламають розіграш.
-const PRIZE_TITLES = { face10: 'Обличчя відпочило -10% + парафінотерапія рук (1170 грн)', clean15: 'Чистка обличчя -15% (850 грн)', wax: 'Бікіні + пахви воском (550 грн)', elos25: 'ELOS пахви -25% (285 грн)' };
+const PRIZE_TITLES = { face10: 'Обличчя відпочило -10% + парафінотерапія рук (1170 грн)', clean15: 'Чистка обличчя -15% (850 грн)', wax: 'Бікіні + пахви воском, -50% на пахви (550 грн)', elos25: 'ELOS пахви -25% (285 грн)' };
 async function sheet(p, extra = {}) {
   const url = process.env.SHEETS_WEBHOOK_URL;
   if (!url || !p) return;
